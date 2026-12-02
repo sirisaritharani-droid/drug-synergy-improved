@@ -1,0 +1,16 @@
+numpy
+pandas
+scipy
+scikit-learn
+matplotlib
+seaborn
+plotly
+jupyter
+joblib
+xgboost
+shap
+torch
+fastapi
+uvicorn
+pydantic
+python-multipart

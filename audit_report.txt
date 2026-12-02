@@ -1,0 +1,92 @@
+
+======== 1. FILE TREE (size) ========
+.DS_Store                                                                              0.01 MB
+.gitignore                                                                             0.00 MB
+RESEARCH_PLAN.md                                                                       0.00 MB
+audit_project.py                                                                       0.00 MB
+audit_report.txt                                                                       0.00 MB
+requirements.txt                                                                       0.00 MB
+results/model_comparison.csv                                                           0.00 MB
+data/.DS_Store                                                                         0.01 MB
+data/processed/common_drugs.csv                                                        0.00 MB
+data/processed/drugcomb_combinations.csv                                              91.44 MB
+data/processed/drugcomb_modeling_base.csv                                            108.31 MB
+data/processed/lincs_expression_profiles.csv                                           0.04 MB
+data/processed/matched_lincs_signatures.csv                                            0.43 MB
+data/processed/verified_lincs_signatures.csv                                           0.00 MB
+data/raw/.DS_Store                                                                     0.01 MB
+data/raw/gdsc/GDSC2_fitted_dose_response_27Oct23.xlsx                                 21.33 MB
+data/raw/drugcomb/summary_table_v1.4.csv                                             193.18 MB
+data/raw/lincs/GSE92742_Broad_LINCS_Level2_GEX_delta_n49216x978.gctx                 194.47 MB
+data/raw/lincs/GSE92742_Broad_LINCS_cell_info.txt                                      0.01 MB
+data/raw/lincs/GSE92742_Broad_LINCS_gene_info.txt                                      0.62 MB
+data/raw/lincs/GSE92742_Broad_LINCS_pert_info.txt                                      4.75 MB
+data/raw/lincs/GSE92742_Broad_LINCS_sig_info.txt                                     105.01 MB
+src/.DS_Store                                                                          0.01 MB
+src/04_baseline_model.py                                                               0.00 MB
+src/05_model_comparison.py                                                             0.00 MB
+src/06_inspect_lincs.py                                                                0.00 MB
+src/07_inspect_lincs_metadata.py                                                       0.00 MB
+src/08_match_gdsc_lincs.py                                                             0.00 MB
+src/09_match_drugs.py                                                                  0.00 MB
+src/10_prepare_lincs_signatures.py                                                     0.00 MB
+src/11_check_gctx_signatures.py                                                        0.00 MB
+src/12_extract_lincs_expression.py                                                     0.00 MB
+
+======== 2. CSV / TXT SCHEMAS (first columns + row counts) ========
+
+data/processed/common_drugs.csv
+  rows~102  cols=1
+  ['normalized_drug']
+
+data/processed/drugcomb_combinations.csv
+  rows~466033  cols=18
+  ['block_id', 'drug_row', 'drug_col', 'cell_line_name', 'conc_r_unit', 'conc_c_unit', 'css', 'synergy_zip', 'synergy_bliss', 'synergy_loewe', 'synergy_hsa', 'ic50_row', 'ic50_col', 'ri_row', 'ri_col', 'css_row', 'css_col', 'S']
+
+data/processed/drugcomb_modeling_base.csv
+  rows~466033  cols=19
+  ['block_id', 'drug_row', 'drug_col', 'cell_line_name', 'conc_r_unit', 'conc_c_unit', 'css', 'synergy_zip', 'synergy_bliss', 'synergy_loewe', 'synergy_hsa', 'ic50_row', 'ic50_col', 'ri_row', 'ri_col', 'css_row', 'css_col', 'S', 'group_id']
+
+data/processed/lincs_expression_profiles.csv
+  rows~4  cols=983
+  ['sig_id', 'drug', 'cell_id', 'pert_time', 'pert_dose', 'gene_780', 'gene_7849', 'gene_23', 'gene_9552', 'gene_10921', 'gene_10285', 'gene_533', 'gene_23326', 'gene_9761', 'gene_3927', 'gene_1465', 'gene_5792', 'gene_3337', 'gene_7494', 'gene_2896', 'gene_3098', 'gene_11014', 'gene_823', 'gene_813', 'gene_1509']
+
+data/processed/matched_lincs_signatures.csv
+  rows~1849  cols=13
+  ['sig_id', 'pert_id', 'pert_iname', 'pert_type', 'cell_id', 'pert_dose', 'pert_dose_unit', 'pert_idose', 'pert_time', 'pert_time_unit', 'pert_itime', 'distil_id', 'drug_normalized']
+
+data/processed/verified_lincs_signatures.csv
+  rows~0  cols=13
+  ['sig_id', 'pert_id', 'pert_iname', 'pert_type', 'cell_id', 'pert_dose', 'pert_dose_unit', 'pert_idose', 'pert_time', 'pert_time_unit', 'pert_itime', 'distil_id', 'drug_normalized']
+
+data/raw/drugcomb/summary_table_v1.4.csv
+  rows~1175220  cols=18
+  ['block_id', 'drug_row', 'drug_col', 'cell_line_name', 'conc_r_unit', 'conc_c_unit', 'css', 'synergy_zip', 'synergy_bliss', 'synergy_loewe', 'synergy_hsa', 'ic50_row', 'ic50_col', 'ri_row', 'ri_col', 'css_row', 'css_col', 'S']
+
+data/raw/lincs/GSE92742_Broad_LINCS_cell_info.txt
+  rows~98  cols=14
+  ['cell_id', 'cell_type', 'base_cell_id', 'precursor_cell_id', 'modification', 'sample_type', 'primary_site', 'subtype', 'original_growth_pattern', 'provider_catalog_id', 'original_source_vendor', 'donor_age', 'donor_sex', 'donor_ethnicity']
+
+data/raw/lincs/GSE92742_Broad_LINCS_gene_info.txt
+  rows~12328  cols=5
+  ['pr_gene_id', 'pr_gene_symbol', 'pr_gene_title', 'pr_is_lm', 'pr_is_bing']
+
+data/raw/lincs/GSE92742_Broad_LINCS_pert_info.txt
+  rows~51383  cols=8
+  ['pert_id', 'pert_iname', 'pert_type', 'is_touchstone', 'inchi_key_prefix', 'inchi_key', 'canonical_smiles', 'pubchem_cid']
+
+data/raw/lincs/GSE92742_Broad_LINCS_sig_info.txt
+  rows~473647  cols=12
+  ['sig_id', 'pert_id', 'pert_iname', 'pert_type', 'cell_id', 'pert_dose', 'pert_dose_unit', 'pert_idose', 'pert_time', 'pert_time_unit', 'pert_itime', 'distil_id']
+
+======== 3. LINCS GCTX CHECK (the Level 2 vs Level 5 question) ========
+sig_info columns: ['sig_id', 'pert_id', 'pert_iname', 'pert_type', 'cell_id', 'pert_dose', 'pert_dose_unit', 'pert_idose', 'pert_time', 'pert_time_unit', 'pert_itime', 'distil_id']
+sig_id example   : AML001_CD34_24H:A05
+distil_id example: AML001_CD34_24H_X1_F1B10:A05
+
+ GSE92742_Broad_LINCS_Level2_GEX_delta_n49216x978.gctx 0.19 GB
+  matrix: 978 genes x 49216 columns; first col ids: ['ERG003_VCAP_24H_X1_B1_DUO44HI45LO:A03', 'ERG003_VCAP_24H_X1_B1_DUO44HI45LO:A04']
+  overlap with sig_info.sig_id   : 0
+  overlap with sig_info.distil_id: 49216
+
+======== DONE ========

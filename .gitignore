@@ -1,0 +1,17 @@
+
+.venv/
+venv/
+__pycache__/
+*.pyc
+.DS_Store
+.env
+.env.*
+
+# Raw research datasets
+data/raw/
+
+# Large generated data
+data/processed/*.csv
+results/*.csv
+models/*.pkl
+models/*.joblib

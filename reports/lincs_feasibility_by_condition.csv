@@ -1,0 +1,4 @@
+condition,signatures,drugs_with_lincs,lincs_cells,drug_cell_pairs_with_ic50,drugs_with_ge_6_cells_and_ic50,drugs_with_ge_3
+24h_10uM (paper),1872,98,26,498,47,84
+24h_any_dose,4291,102,28,562,59,91
+any_time_dose,9541,102,68,1587,88,96
